@@ -1,0 +1,36 @@
+[package]
+name = "meow_rs"
+version = "0.1.0"
+edition = "2024"
+description = "A small, fun Discord bot for a group of friends: message stats, levels, leaderboards and image templates."
+
+[dependencies]
+# Discord: poise is a command framework that sits on top of serenity and re-exports it.
+poise = "0.7"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+
+# Storage
+rusqlite = { version = "0.43", features = ["bundled"] }
+
+# Images
+image = "0.25"
+imageproc = "0.27"
+# Same major version serenity already uses, so only one copy is compiled.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+
+# Config, errors, time, logging
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+anyhow = "1"
+chrono = "0.4"
+chrono-tz = "0.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+
+# Image decoding is painfully slow without optimisation; keep deps fast in dev builds too.
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,5 @@
+/target
+# Contains your bot token
+config.toml
+# Message database
+/data

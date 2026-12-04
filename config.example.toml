@@ -1,0 +1,53 @@
+# Copy this file to config.toml and fill in the token.
+#   cp config.example.toml config.toml
+# Relative paths below are relative to this file.
+
+# Bot token from https://discord.com/developers/applications → your app → Bot → Reset Token.
+# You can leave this empty and set the DISCORD_TOKEN environment variable instead.
+token = ""
+
+# Prefix for text commands ($stats, $top, ...). /slash commands always work as well.
+prefix = "$"
+
+# Your server's ID (Developer Mode on → right-click the server icon → Copy Server ID).
+# Slash commands appear instantly in this server. 0 = register globally (slower to appear).
+guild_id = 0
+
+# "Playing ..." status. Empty string = none.
+status = "Counting your messages 🐾"
+
+# Where message counts are stored.
+database = "data/meow.sqlite"
+
+# Decides when "today" starts for $top today / $top week. Any IANA name, e.g. "Europe/London".
+timezone = "UTC"
+
+[levels]
+# Post a 🎉 message when someone levels up.
+announce = true
+# Channel ID for level-up posts. 0 = the channel where it happened.
+channel_id = 0
+
+# Frames for $template. The first one is the default.
+# x, y  = top-left corner of where the picture goes (after tilting)
+# size  = width/height of that spot (after tilting)
+# angle = counter-clockwise tilt in degrees
+# under = layer behind the picture, over = layer in front (with a transparent hole).
+# Either may be left out, but not both; if both are given they must be the same size.
+[[templates]]
+name = "sample"
+description = "Tilted photo on a pastel sparkle background"
+under = "assets/templates/sample_under.png"
+over = "assets/templates/sample_over.png"
+x = 112
+y = 112
+size = 800
+angle = 4.0
+
+# [[templates]]
+# name = "polaroid"
+# description = "My own frame"
+# over = "assets/templates/polaroid_over.png"
+# x = 60
+# y = 60
+# size = 900
