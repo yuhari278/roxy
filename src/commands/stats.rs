@@ -41,7 +41,13 @@ fn rank_badge(rank: u64) -> String {
 }
 
 /// Message stats, level and rank for you or a friend
-#[poise::command(prefix_command, slash_command, guild_only, aliases("stat", "profile", "level"))]
+#[poise::command(
+    prefix_command,
+    slash_command,
+    guild_only,
+    aliases("stat", "profile", "level"),
+    category = "Stats"
+)]
 pub async fn stats(
     ctx: Context<'_>,
     #[description = "Whose stats (default: you)"] user: Option<serenity::User>,
@@ -99,7 +105,7 @@ pub async fn stats(
 }
 
 /// Your place on the leaderboard
-#[poise::command(prefix_command, slash_command, guild_only)]
+#[poise::command(prefix_command, slash_command, guild_only, category = "Stats")]
 pub async fn rank(
     ctx: Context<'_>,
     #[description = "Whose rank (default: you)"] user: Option<serenity::User>,
@@ -133,7 +139,7 @@ pub async fn rank(
 }
 
 /// Leaderboard of the chattiest members
-#[poise::command(prefix_command, slash_command, guild_only, aliases("leaderboard", "lb"))]
+#[poise::command(prefix_command, slash_command, guild_only, aliases("leaderboard", "lb"), category = "Stats")]
 pub async fn top(
     ctx: Context<'_>,
     #[description = "all, week or today"] period: Option<Period>,

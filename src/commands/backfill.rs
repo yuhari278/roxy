@@ -26,7 +26,13 @@ const PROGRESS_EVERY: Duration = Duration::from_secs(4);
 /// counting. Running it again is safe: it carries on where it stopped and never counts a message twice.
 /// • days: only go this many days back (default: all history). Run again with more days to go further.
 /// I need the Read Message History permission in the channels you want counted.
-#[poise::command(prefix_command, slash_command, guild_only, required_permissions = "MANAGE_GUILD")]
+#[poise::command(
+    prefix_command,
+    slash_command,
+    guild_only,
+    required_permissions = "MANAGE_GUILD",
+    category = "Stats"
+)]
 pub async fn backfill(
     ctx: Context<'_>,
     #[description = "Only go this many days back (default: all history)"]

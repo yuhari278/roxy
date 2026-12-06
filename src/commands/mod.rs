@@ -4,6 +4,7 @@
 
 mod backfill;
 mod general;
+pub mod music;
 mod stats;
 mod template;
 
@@ -21,6 +22,17 @@ pub fn all() -> Vec<poise::Command<Data, Error>> {
         template::template(),
         template::templates(),
         backfill::backfill(),
+        music::play(),
+        music::skip(),
+        music::pause(),
+        music::resume(),
+        music::stop(),
+        music::queue(),
+        music::nowplaying(),
+        music::volume(),
+        music::shuffle(),
+        music::remove(),
+        music::leave(),
     ]
 }
 

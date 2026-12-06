@@ -22,6 +22,7 @@ pub struct Config {
     /// IANA timezone used to decide what "today" and "this week" mean, e.g. "Asia/Seoul".
     pub timezone: String,
     pub levels: LevelsConfig,
+    pub music: MusicConfig,
     pub templates: Vec<TemplateConfig>,
 }
 
@@ -35,6 +36,7 @@ impl Default for Config {
             database: "data/meow.sqlite".into(),
             timezone: "UTC".into(),
             levels: LevelsConfig::default(),
+            music: MusicConfig::default(),
             templates: Vec::new(),
         }
     }
@@ -52,6 +54,33 @@ pub struct LevelsConfig {
 impl Default for LevelsConfig {
     fn default() -> Self {
         Self { announce: true, channel_id: 0 }
+    }
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(default)]
+pub struct MusicConfig {
+    /// yt-dlp program name or full path.
+    pub ytdlp: String,
+    /// Starting volume in percent (0-200) for servers that haven't used `$volume`.
+    pub default_volume: u8,
+    /// Leave the voice channel after this many minutes with nothing queued.
+    pub idle_leave_minutes: u32,
+    /// Most tracks allowed in one server's queue.
+    pub max_queue: usize,
+    /// Most tracks taken from one playlist link.
+    pub max_playlist: usize,
+}
+
+impl Default for MusicConfig {
+    fn default() -> Self {
+        Self {
+            ytdlp: "yt-dlp".into(),
+            default_volume: 60,
+            idle_leave_minutes: 3,
+            max_queue: 200,
+            max_playlist: 50,
+        }
     }
 }
 

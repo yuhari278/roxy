@@ -42,15 +42,22 @@ pub async fn help(
         }
         embed
     } else {
-        let lines: Vec<String> = commands
-            .iter()
-            .filter(|c| !c.hide_in_help && !c.owners_only)
-            .map(|c| format!("{} — {}", usage(c), c.description.as_deref().unwrap_or("")))
-            .collect();
+        // Group by category, in the order categories first appear in `commands::all()`.
+        let mut sections: Vec<(&str, Vec<String>)> = Vec::new();
+        for c in commands.iter().filter(|c| !c.hide_in_help && !c.owners_only) {
+            let category = c.category.as_deref().unwrap_or("General");
+            let line = format!("{} — {}", usage(c), c.description.as_deref().unwrap_or(""));
+            match sections.iter_mut().find(|(name, _)| *name == category) {
+                Some((_, lines)) => lines.push(line),
+                None => sections.push((category, vec![line])),
+            }
+        }
+        let text: Vec<String> =
+            sections.iter().map(|(name, lines)| format!("**{name}**\n{}", lines.join("\n"))).collect();
         serenity::CreateEmbed::new()
             .colour(0x9B7BFF)
             .title("🐾 Meow! Here's what I can do")
-            .description(lines.join("\n"))
+            .description(text.join("\n\n"))
             .footer(serenity::CreateEmbedFooter::new(format!(
                 "Every command also works as a /slash command · {prefix}help <command> for details"
             )))

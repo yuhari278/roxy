@@ -15,7 +15,7 @@ const MAX_UPLOAD_BYTES: u32 = 20 * 1024 * 1024;
 /// • margin: positive adds padding, negative zooms in (e.g. -20)
 /// • background: false leaves out the template's backdrop
 /// Examples: `$template`, `$template -20`, `$template 10 false @friend`, `$template sample`
-#[poise::command(prefix_command, slash_command, aliases("frame"))]
+#[poise::command(prefix_command, slash_command, aliases("frame"), category = "Fun")]
 pub async fn template(
     ctx: Context<'_>,
     #[description = "Padding in percent, negative zooms in"]
@@ -113,7 +113,7 @@ async fn autocomplete_template(ctx: Context<'_>, partial: &str) -> serenity::Cre
 }
 
 /// List the frames you can use with template
-#[poise::command(prefix_command, slash_command)]
+#[poise::command(prefix_command, slash_command, category = "Fun")]
 pub async fn templates(ctx: Context<'_>) -> Result<(), Error> {
     let data = ctx.data();
     let text = if data.templates.is_empty() {

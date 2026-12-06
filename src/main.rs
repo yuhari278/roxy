@@ -14,6 +14,7 @@ use std::sync::Arc;
 
 use chrono::{Days, NaiveDate, Utc};
 use poise::serenity_prelude as serenity;
+use songbird::SerenityInit;
 use tracing::{error, info, warn};
 use tracing_subscriber::EnvFilter;
 
@@ -32,6 +33,7 @@ pub struct Data {
     pub templates: Vec<Arc<Template>>,
     pub http: reqwest::Client,
     /// Servers with a `$backfill` in progress.
+    pub music: commands::music::MusicState,
     pub backfilling: std::sync::Mutex<std::collections::HashSet<u64>>,
 }
 
@@ -71,6 +73,7 @@ async fn main() -> anyhow::Result<()> {
     let base_dir = config_path.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
 
     let tz = config.tz()?;
+    let music = commands::music::MusicState::new(&config.music);
     let db = Db::open(&base_dir.join(&config.database))?;
     let templates = load_templates(&config, base_dir);
 
@@ -78,8 +81,15 @@ async fn main() -> anyhow::Result<()> {
     let prefix = config.prefix.clone();
     let status = config.status.clone();
     let guild_id = config.guild_id;
-    let data =
-        Data { config, tz, db, templates, http: reqwest::Client::new(), backfilling: Default::default() };
+    let data = Data {
+        config,
+        tz,
+        db,
+        templates,
+        http: reqwest::Client::new(),
+        backfilling: Default::default(),
+        music,
+    };
 
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
@@ -115,8 +125,10 @@ async fn main() -> anyhow::Result<()> {
         .build();
 
     // MESSAGE_CONTENT is a privileged intent: enable it in the Developer Portal so `$commands` work.
+    // Voice states (for music) are part of the non-privileged set.
     let intents = serenity::GatewayIntents::non_privileged() | serenity::GatewayIntents::MESSAGE_CONTENT;
-    let mut client = serenity::ClientBuilder::new(token, intents).framework(framework).await?;
+    let mut client =
+        serenity::ClientBuilder::new(token, intents).framework(framework).register_songbird().await?;
 
     let shard_manager = client.shard_manager.clone();
     tokio::spawn(async move {

@@ -28,6 +28,18 @@ announce = true
 # Channel ID for level-up posts. 0 = the channel where it happened.
 channel_id = 0
 
+[music]
+# yt-dlp program name, or a full path like "/home/me/.local/bin/yt-dlp".
+ytdlp = "yt-dlp"
+# Starting volume in percent (0-200). $volume changes it per server until the bot restarts.
+default_volume = 60
+# Leave the voice channel after this many minutes with nothing queued.
+# (It leaves after about a minute if everyone else has left.)
+idle_leave_minutes = 3
+# Most songs in one server's queue, and most taken from one playlist link.
+max_queue = 200
+max_playlist = 50
+
 # Frames for $template. The first one is the default.
 # x, y  = top-left corner of where the picture goes (after tilting)
 # size  = width/height of that spot (after tilting)
